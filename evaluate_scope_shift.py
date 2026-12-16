@@ -174,6 +174,7 @@ def save_figure(report: dict, destination: Path) -> None:
         len(models),
         squeeze=False,
         figsize=(5.2 * len(models), 5.2),
+        sharex=True,
         sharey=True,
         layout="constrained",
     )
@@ -201,6 +202,7 @@ def save_figure(report: dict, destination: Path) -> None:
         axis.set_axisbelow(True)
         axis.spines[["right", "top"]].set_visible(False)
     axes[0, 0].invert_yaxis()
+    axes[0, 0].set_xlim(left=0)
     axes[0, -1].legend(loc="lower right", frameon=False, fontsize=8)
     figure.suptitle("CLINC150 out-of-scope routing by held-out domain", fontweight="bold")
     figure.savefig(destination, dpi=170, facecolor="white")
