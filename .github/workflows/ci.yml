@@ -32,8 +32,15 @@ jobs:
         run: python fetch_assets.py --encoder
       - name: Run held-out lexical and MiniLM benchmark
         run: python evaluate_intents.py --model-dir assets/all-MiniLM-L6-v2
+      - name: Test the ten excluded intent domains
+        run: python evaluate_scope_shift.py --model-dir assets/all-MiniLM-L6-v2
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: clinc150-intent-routing
           path: artifacts/intent-routing/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: clinc150-domain-holdout
+          path: artifacts/scope-shift/
           if-no-files-found: error

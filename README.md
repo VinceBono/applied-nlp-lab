@@ -23,3 +23,7 @@ python evaluate_intents.py --model-dir assets/all-MiniLM-L6-v2
 Both runs write `evaluation.json` and `intent-routing.png` under `artifacts/intent-routing/`. On the test split, TF-IDF and MiniLM correctly routed 67.9% and 77.7% of supported queries, respectively. They falsely routed 2.9% and 3.7% of unsupported queries. `python demo.py` runs the original fictional maintenance-ticket example.
 
 [Protocol, metrics, and attribution](docs/intent-routing-benchmark.md)
+
+Run `python evaluate_scope_shift.py --model-dir assets/all-MiniLM-L6-v2` to withhold
+each of the ten published CLINC150 domains in turn and measure how often the router
+accepts requests from it. [Domain holdout protocol and results](docs/domain-holdout.md).
